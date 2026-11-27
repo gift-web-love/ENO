@@ -1,0 +1,413 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد يا اينو ✨</title>
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط عربية فاخرة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#1f0208',
+                            900: '#38040e',
+                            800: '#590d22',
+                            700: '#800f2f',
+                            600: '#a4133c',
+                        },
+                        gold: {
+                            300: '#f3e5ab',
+                            400: '#e6c252',
+                            500: '#d4af37',
+                            600: '#aa8c2c',
+                        }
+                    },
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات إضافية للجمالية والحركات الناعمة */
+        body {
+            background: radial-gradient(circle at top center, #590d22 0%, #38040e 45%, #1f0208 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* تأثير اللمعان الذهبي للنصوص */
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* إطار زجاجي برغندي */
+        .burgundy-glass {
+            background: rgba(56, 4, 14, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 25px rgba(212, 175, 55, 0.08);
+        }
+
+        /* حركة القلوب والنجوم المتطايرة في الخلفية */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            80% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.1) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-particle {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp linear infinite;
+        }
+
+        /* حركة نبض ناعمة */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 4s ease-in-out infinite;
+        }
+
+        /* حركة اهتزاز عند إدخال كلمة سر خاطئة */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-error {
+            animation: shake 0.45s ease-in-out;
+        }
+
+        /* تنسيق شريط الصوت المخصص */
+        audio {
+            filter: sepia(30%) saturate(150%) hue-rotate(315deg) brightness(95%) contrast(95%);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-tajawal text-rose-50 antialiased selection:bg-gold-500 selection:text-burgundy-950">
+
+    <!-- حاوية الجزيئات المتطايرة في الخلفية -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. شاشة القفل وكلمة المرور (Lock Screen)   -->
+    <!-- ========================================== -->
+    <section id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-b from-burgundy-900 via-burgundy-950 to-black transition-all duration-700">
+        <div id="lock-card" class="burgundy-glass w-full max-w-md rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden">
+            <!-- زخرفة علوية -->
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-burgundy-800/80 border border-gold-500/40 flex items-center justify-center shadow-lg shadow-gold-500/10">
+                <svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+            </div>
+
+            <h1 class="font-amiri text-3xl sm:text-4xl font-bold gold-text-gradient mb-2">
+                هدية خاصة لـ اينو
+            </h1>
+            <p class="text-rose-200/80 text-sm sm:text-base mb-7 leading-relaxed">
+                أدخلي كلمة السر السحرية لفتح مفاجأة عيد ميلادك ✨
+            </p>
+
+            <form id="unlock-form" class="space-y-4">
+                <div>
+                    <input 
+                        type="password" 
+                        id="password-input" 
+                        placeholder="أدخلي كلمة السر هنا..." 
+                        autocomplete="off"
+                        dir="ltr"
+                        class="w-full px-5 py-3.5 rounded-2xl bg-burgundy-950/90 border border-gold-500/40 text-center text-gold-300 placeholder-rose-300/40 text-lg tracking-widest focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-500/20 transition-all"
+                    >
+                </div>
+
+                <!-- رسالة الخطأ عند إدخال كلمة سر غير صحيحة -->
+                <p id="error-msg" class="hidden text-rose-300 text-sm font-medium bg-rose-950/80 border border-rose-500/30 rounded-xl py-2 px-3">
+                    كلمة السر غير صحيحة يا جميلة، حاولي مرة أخرى ❤️
+                </p>
+
+                <button 
+                    type="submit" 
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-burgundy-950 font-bold text-lg shadow-lg shadow-gold-500/20 hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                    دخول ✨
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. المحتوى الرئيسي لصفحة عيد الميلاد       -->
+    <!-- ========================================== -->
+    <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000 relative z-10 max-w-2xl mx-auto px-4 py-10 sm:py-16 space-y-10">
+        
+        <!-- القسم الأول: الاسم ورسالة التهنئة -->
+        <header class="burgundy-glass rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+            <!-- شريط زخرفي علوي -->
+            <div class="flex items-center justify-center gap-3 mb-4 text-gold-400/80">
+                <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold-500"></span>
+                <span class="text-sm tracking-widest font-medium">كل عام وأنتِ أجمل حكاية</span>
+                <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold-500"></span>
+            </div>
+
+            <!-- اسم اينو -->
+            <h1 class="font-amiri text-6xl sm:text-7xl font-bold gold-text-gradient drop-shadow-md py-2 animate-soft-pulse">
+                اينو
+            </h1>
+
+            <!-- فاصل ذهبي -->
+            <div class="my-5 flex justify-center">
+                <svg class="w-24 h-4 text-gold-500/70" viewBox="0 0 100 16" fill="none">
+                    <path d="M0 8H42M58 8H100" stroke="currentColor" stroke-width="1"/>
+                    <path d="M50 2L55 8L50 14L45 8L50 2Z" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- رسالة التهنئة -->
+            <div class="space-y-4 text-rose-100/95 font-amiri text-xl sm:text-2xl leading-relaxed sm:leading-loose px-1 sm:px-4">
+                <p>
+                    في مثل هذا اليوم وُلدت أجمل وأرقّ روح أضاءت الدنيا بوجودها..
+                </p>
+                <p>
+                    كل عام وأنتِ بخير يا <span class="text-gold-400 font-bold">اينو</span>، عام جديد يشبه نقاء قلبكِ وجمال ابتسامتكِ، أتمنى لكِ فيه أياماً مليئة بالفرح، الحب، وتحقيق كل ما يتمنّاه قلبكِ الجميل.
+                </p>
+                <p class="text-gold-300/90 text-lg sm:text-xl pt-1">
+                    دمتِ سعادةً لا تنتهي، وكل سنة وأنتِ بألف خير ❤️✨
+                </p>
+            </div>
+        </header>
+
+        <!-- القسم الثاني: الصورة بإطار فاخر -->
+        <section class="burgundy-glass rounded-3xl p-5 sm:p-7 text-center">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-gold-500/50 shadow-2xl shadow-black/70 group">
+                <!-- توهج خفيف حول الصورة -->
+                <div class="absolute inset-0 bg-gradient-to-t from-burgundy-950/60 via-transparent to-transparent pointer-events-none z-10"></div>
+                
+                <img 
+                    src="https://videotourl.com/images/1795799778604-436276e7-2bfa-484b-9779-3dde26c1fdcc.jpg" 
+                    alt="اينو" 
+                    onerror="this.onerror=null; this.src='https://placehold.co/600x700/38040e/d4af37?text=Eno';"
+                    class="w-full max-h-[520px] object-cover object-center transform group-hover:scale-[1.02] transition-transform duration-700"
+                >
+
+                <div class="absolute bottom-3 inset-x-0 z-20 text-center">
+                    <span class="inline-block px-4 py-1 rounded-full bg-burgundy-950/80 border border-gold-500/40 text-gold-300 text-xs sm:text-sm backdrop-blur-md">
+                        ✨ أجمل من تكتمل به الأعياد ✨
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الثالث: الأغنية الأولى (تعمل تلقائياً فور الدخول) -->
+        <section class="burgundy-glass rounded-3xl p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 text-center sm:text-right">
+                    <div id="bg-music-icon" class="w-12 h-12 rounded-2xl bg-burgundy-800 border border-gold-500/40 flex items-center justify-center text-gold-400 shrink-0 shadow-inner">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-gold-300 font-bold text-base sm:text-lg">أغنية عيد ميلادك 🎶</h2>
+                        <p id="bg-music-status" class="text-rose-200/75 text-xs sm:text-sm">تعمل الآن احتفالاً بكِ...</p>
+                    </div>
+                </div>
+
+                <!-- زر التحكم السريع بالأغنية الأولى -->
+                <button 
+                    id="toggle-bg-music" 
+                    type="button"
+                    class="px-5 py-2.5 rounded-2xl bg-burgundy-800/90 hover:bg-burgundy-700 border border-gold-500/40 text-gold-300 text-sm font-medium flex items-center gap-2 transition-all cursor-pointer shrink-0"
+                >
+                    <span id="bg-btn-text">إيقاف مؤقت</span>
+                    <span id="bg-btn-icon">⏸️</span>
+                </button>
+            </div>
+
+            <!-- عنصر الوسائط للأغنية الأولى -->
+            <video 
+                id="first-song" 
+                src="https://videotourl.com/videos/1795800752764-a01eb1ca-7c48-44ae-b151-e44feb8d2a07.mp4" 
+                playsinline 
+                loop 
+                preload="auto"
+                class="hidden"
+            ></video>
+        </section>
+
+        <!-- القسم الرابع: الأغنية الثانية (عبد الحليم بيوصفك) -->
+        <section class="burgundy-glass rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-burgundy-700 to-burgundy-900 border border-gold-500/50 text-gold-400 mb-3 shadow-lg">
+                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+            </div>
+
+            <h2 class="font-amiri text-2xl sm:text-3xl font-bold gold-text-gradient mb-2">
+                عبد الحيلم بيوصفك
+            </h2>
+            <p class="text-rose-200/75 text-xs sm:text-sm mb-5">
+                اضغطي للتشغيل واستمعي للكلمات التي كأنها كُتبت لكِ وحدكِ
+            </p>
+
+            <!-- مشغل الصوت للأغنية الثانية -->
+            <div class="bg-burgundy-950/70 border border-gold-500/25 rounded-2xl p-3 sm:p-4">
+                <audio 
+                    id="second-song" 
+                    controls 
+                    preload="metadata"
+                    class="w-full h-11 outline-none"
+                >
+                    <source src="https://videotourl.com/audio/1795799995484-0ca146d9-b78c-48ea-8eaf-93161ae631d0.mp3" type="audio/mpeg">
+                    متصفحك لا يدعم تشغيل الصوت.
+                </audio>
+            </div>
+        </section>
+
+        <!-- تذييل لطيف -->
+        <footer class="text-center pb-6 text-rose-300/60 text-xs sm:text-sm font-amiri">
+            صُنع بكل حب خصيصاً لـ اينو ❤️
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. إنشاء جزيئات القلوب والنجوم المتطايرة في الخلفية
+            const particlesContainer = document.getElementById('particles-container');
+            const symbols = ['✨', '❤️', '🌸', '✦'];
+            
+            for (let i = 0; i < 18; i++) {
+                const span = document.createElement('span');
+                span.className = 'floating-particle text-gold-400/40 select-none';
+                span.textContent = symbols[i % symbols.length];
+                span.style.left = `${Math.random() * 100}%`;
+                span.style.fontSize = `${Math.random() * 12 + 12}px`;
+                span.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                span.style.animationDelay = `${Math.random() * 8}s`;
+                particlesContainer.appendChild(span);
+            }
+
+            // 2. عناصر شاشة القفل والمحتوى
+            const lockScreen = document.getElementById('lock-screen');
+            const lockCard = document.getElementById('lock-card');
+            const unlockForm = document.getElementById('unlock-form');
+            const passwordInput = document.getElementById('password-input');
+            const errorMsg = document.getElementById('error-msg');
+            const mainContent = document.getElementById('main-content');
+
+            // 3. عناصر الصوت
+            const firstSong = document.getElementById('first-song');
+            const secondSong = document.getElementById('second-song');
+            const toggleBgBtn = document.getElementById('toggle-bg-music');
+            const bgBtnText = document.getElementById('bg-btn-text');
+            const bgBtnIcon = document.getElementById('bg-btn-icon');
+            const bgMusicStatus = document.getElementById('bg-music-status');
+
+            // تحديث واجهة زر الأغنية الأولى
+            function updateFirstSongUI(isPlaying) {
+                if (isPlaying) {
+                    bgBtnText.textContent = 'إيقاف مؤقت';
+                    bgBtnIcon.textContent = '⏸️';
+                    bgMusicStatus.textContent = 'تعمل الآن احتفالاً بكِ...';
+                } else {
+                    bgBtnText.textContent = 'تشغيل الأغنية';
+                    bgBtnIcon.textContent = '▶️';
+                    bgMusicStatus.textContent = 'متوقفة مؤقتاً';
+                }
+            }
+
+            // التحقق من كلمة المرور عند الإرسال
+            unlockForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const enteredPassword = passwordInput.value.trim().toUpperCase();
+
+                if (enteredPassword === 'ENO') {
+                    // إخفاء رسالة الخطأ إن وجدت
+                    errorMsg.classList.add('hidden');
+
+                    // تشغيل الأغنية الأولى فوراً مع تفاعل النقر
+                    firstSong.volume = 0.9;
+                    const playPromise = firstSong.play();
+                    if (playPromise !== undefined) {
+                        playPromise
+                            .then(() => updateFirstSongUI(true))
+                            .catch(() => updateFirstSongUI(false));
+                    }
+
+                    // إخفاء شاشة القفل بسلاسة وإظهار المحتوى
+                    lockScreen.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                    mainContent.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        lockScreen.style.display = 'none';
+                        mainContent.classList.remove('opacity-0');
+                    }, 500);
+                } else {
+                    // إظهار رسالة الخطأ وتحريك البطاقة
+                    errorMsg.classList.remove('hidden');
+                    lockCard.classList.remove('shake-error');
+                    void lockCard.offsetWidth; // إعادة تشغيل الأنيميشن
+                    lockCard.classList.add('shake-error');
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            });
+
+            // زر تشغيل/إيقاف الأغنية الأولى
+            toggleBgBtn.addEventListener('click', () => {
+                if (firstSong.paused) {
+                    // إيقاف الأغنية الثانية إذا كانت تعمل لمنع تداخل الصوت
+                    if (!secondSong.paused) {
+                        secondSong.pause();
+                    }
+                    firstSong.play();
+                    updateFirstSongUI(true);
+                } else {
+                    firstSong.pause();
+                    updateFirstSongUI(false);
+                }
+            });
+
+            // عند تشغيل أغنية "عبد الحليم بيوصفك"، يتم إيقاف الأغنية الأولى تلقائياً
+            secondSong.addEventListener('play', () => {
+                if (!firstSong.paused) {
+                    firstSong.pause();
+                    updateFirstSongUI(false);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+```
